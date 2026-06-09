@@ -1,0 +1,11 @@
+<svg width="400" height="260" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="260" rx="28" fill="#E7F6EE"/>
+  <rect x="42" y="42" width="316" height="176" rx="26" fill="#0B6E4F"/>
+  <path d="M116 84H208C241.137 84 268 110.863 268 144C268 177.137 241.137 204 208 204H116V84Z" fill="white"/>
+  <path d="M156 120H208C221.255 120 232 130.745 232 144C232 157.255 221.255 168 208 168H156V120Z" fill="#0B6E4F"/>
+  <circle cx="116" cy="204" r="22" fill="#FFC857"/>
+  <circle cx="274" cy="204" r="22" fill="#FFC857"/>
+  <path d="M284 74L332 102V158L284 186L236 158V102L284 74Z" fill="#FFC857"/>
+  <path d="M284 103L304 115V145L284 157L264 145V115L284 103Z" fill="#0B6E4F"/>
+  <text x="49%" y="241" text-anchor="middle" fill="#0B6E4F" font-family="Arial, sans-serif" font-size="24" font-weight="700">SmartParking</text>
+</svg>
