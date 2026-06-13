@@ -5,11 +5,7 @@ import '../services/firestore_service.dart';
 import '../widgets/info_tile.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({
-    super.key,
-    required this.rollNo,
-    required this.onLogout,
-  });
+  const ProfileScreen({super.key, required this.rollNo, required this.onLogout});
 
   final String rollNo;
   final Future<void> Function() onLogout;
@@ -37,9 +33,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: const Text('Student Profile'),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
@@ -71,50 +68,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(22),
-                  child: Column(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(18),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF0B6E4F), Color(0xFF127A5C)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF102A43),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const CircleAvatar(
+                          radius: 34,
+                          backgroundColor: Color(0xFF2F80ED),
+                          foregroundColor: Colors.white,
+                          child: Icon(Icons.person_rounded, size: 36),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                student.name,
+                                style: theme.textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Roll No. ${student.rollNo}',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: const Color(0xFFD9E2EC),
+                                ),
+                              ),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(22),
                         ),
-                        child: Column(
-                          children: [
-                            const CircleAvatar(
-                              radius: 34,
-                              backgroundColor: Colors.white24,
-                              foregroundColor: Colors.white,
-                              child: Icon(Icons.person_rounded, size: 38),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              student.name,
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Roll No. ${student.rollNo}',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ],
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        _ProfilePill(
+                          icon: Icons.school_outlined,
+                          label: '${student.studentClass} - ${student.division}',
                         ),
-                      ),
-                    ],
-                  ),
+                        _ProfilePill(
+                          icon: Icons.wc_rounded,
+                          label: student.gender,
+                        ),
+                        _ProfilePill(
+                          icon: Icons.cake_outlined,
+                          label: '${student.age} years',
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 14),
@@ -143,16 +157,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Update Profile',
+                          'Account Details',
                           style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Keep your contact details current for parking administration updates.',
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF52605A),
+                            color: const Color(0xFF64748B),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -187,6 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         const SizedBox(height: 14),
                         TextFormField(
                           controller: _passwordController,
+                          obscureText: true,
                           decoration: const InputDecoration(
                             labelText: 'Password',
                             prefixIcon: Icon(Icons.lock_outline_rounded),
@@ -261,5 +276,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _logout() async {
     await widget.onLogout();
+  }
+}
+
+class _ProfilePill extends StatelessWidget {
+  const _ProfilePill({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 17, color: const Color(0xFFBEE3F8)),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

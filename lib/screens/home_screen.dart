@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
         : 2;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Book Parking'),
+        title: const Text('Parking Dashboard'),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -72,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(22),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -98,22 +98,23 @@ class _HomeScreenState extends State<HomeScreen> {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE7F6EE),
-                                    borderRadius: BorderRadius.circular(999),
+                                    color: const Color(0xFFEAF2FF),
+                                    borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: const Text(
                                     'Smart College Parking',
                                     style: TextStyle(
-                                      color: Color(0xFF0B6E4F),
-                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF2F80ED),
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 12,
                                     ),
                                   ),
                                 ),
                                 const SizedBox(height: 14),
                                 Text(
-                                  'Campus Smart Parking',
+                                  'Find a slot before you reach campus',
                                   style: theme.textTheme.headlineSmall?.copyWith(
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w800,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -147,13 +148,41 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           ActionChip(
                             avatar: const Icon(Icons.local_parking_rounded),
-                            label: Text(_selectedSlot ?? 'Select Slot'),
+                            label: Text(_selectedSlot ?? 'No slot selected'),
                             onPressed: null,
                           ),
                           ActionChip(
                             avatar: const Icon(Icons.two_wheeler_rounded),
                             label: Text(_vehicleType),
                             onPressed: null,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          _summaryTile(
+                            context,
+                            icon: Icons.event_available_rounded,
+                            label: 'Available',
+                            value: '${_slots.length - bookedSlots.length}',
+                            color: const Color(0xFF0F8A5F),
+                          ),
+                          _summaryTile(
+                            context,
+                            icon: Icons.block_rounded,
+                            label: 'Booked',
+                            value: '${bookedSlots.length}',
+                            color: const Color(0xFFE5484D),
+                          ),
+                          _summaryTile(
+                            context,
+                            icon: Icons.grid_view_rounded,
+                            label: 'Total',
+                            value: '${_slots.length}',
+                            color: const Color(0xFF2F80ED),
                           ),
                         ],
                       ),
@@ -171,23 +200,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         'Parking Slots',
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Red slots are already booked for ${AppDateUtils.prettyDate(dateKey)}.',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: const Color(0xFF52605A),
+                          color: const Color(0xFF64748B),
                         ),
                       ),
                       const SizedBox(height: 18),
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF7FAF8),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: const Color(0xFFE0E8E2)),
+                          color: const Color(0xFFF8FAFC),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: const Color(0xFFE2E8F0)),
                         ),
                         child: Column(
                           children: [
@@ -279,6 +308,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
+                      const Row(
+                        children: [
+                          _LegendDot(color: Color(0xFF0F8A5F), label: 'Open'),
+                          SizedBox(width: 14),
+                          _LegendDot(color: Color(0xFFE5484D), label: 'Booked'),
+                          SizedBox(width: 14),
+                          _LegendDot(color: Color(0xFF2F80ED), label: 'Selected'),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -351,8 +390,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               const CircleAvatar(
-                                backgroundColor: Color(0xFFE7F6EE),
-                                foregroundColor: Color(0xFF0B6E4F),
+                                backgroundColor: Color(0xFFE4F4ED),
+                                foregroundColor: Color(0xFF0F8A5F),
                                 child: Icon(Icons.confirmation_num_outlined),
                               ),
                               ConstrainedBox(
@@ -382,12 +421,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFE7F6EE),
-                                  borderRadius: BorderRadius.circular(999),
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: const Text(
                                   'ACTIVE',
                                   style: TextStyle(
-                                    color: Color(0xFF0B6E4F),
+                                    color: Color(0xFF0F8A5F),
                                     fontWeight: FontWeight.w700,
                                     fontSize: 12,
                                   ),
@@ -491,6 +530,61 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Widget _summaryTile(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required String value,
+    required Color color,
+  }) {
+    return Container(
+      width: 132,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.12),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, color: color, size: 19),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: const Color(0xFF64748B),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _detailChip(
     BuildContext context, {
     required IconData icon,
@@ -500,12 +594,12 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: const Color(0xFFF7FAF8),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: const Color(0xFF0B6E4F)),
+          Icon(icon, size: 18, color: const Color(0xFF0F8A5F)),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
@@ -518,6 +612,35 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 9,
+          height: 9,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: const Color(0xFF64748B),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
     );
   }
 }

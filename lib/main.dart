@@ -36,14 +36,32 @@ class _SmartParkingAppState extends State<SmartParkingApp> {
 
   @override
   Widget build(BuildContext context) {
+    const campusGreen = Color(0xFF0F8A5F);
+    const campusNavy = Color(0xFF102A43);
+    const campusSky = Color(0xFF2F80ED);
     final theme = ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B6E4F)),
-      scaffoldBackgroundColor: const Color(0xFFF4F7F4),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: campusGreen,
+        primary: campusGreen,
+        secondary: campusSky,
+        surface: Colors.white,
+      ),
+      scaffoldBackgroundColor: const Color(0xFFF3F6F8),
       useMaterial3: true,
-      textTheme: GoogleFonts.poppinsTextTheme(),
+      textTheme: GoogleFonts.poppinsTextTheme().apply(
+        bodyColor: campusNavy,
+        displayColor: campusNavy,
+      ),
       appBarTheme: const AppBarTheme(
         centerTitle: false,
+        backgroundColor: Color(0xFFF3F6F8),
+        foregroundColor: campusNavy,
         surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          color: campusNavy,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+        ),
       ),
 
       snackBarTheme: const SnackBarThemeData(
@@ -53,46 +71,77 @@ class _SmartParkingAppState extends State<SmartParkingApp> {
       cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        margin: EdgeInsets.zero,
+        shadowColor: const Color(0x1A102A43),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: Color(0xFFE2E8F0)),
+        ),
       ),
 
       navigationBarTheme: NavigationBarThemeData(
-        indicatorColor: const Color(0xFFDDF3E9),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        indicatorColor: const Color(0xFFE4F4ED),
+        surfaceTintColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? campusGreen
+                : const Color(0xFF64748B),
+          ),
+        ),
         labelTextStyle: WidgetStateProperty.all(
-          const TextStyle(fontWeight: FontWeight.w600),
+          const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
         ),
       ),
 
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF0B6E4F),
+          backgroundColor: campusGreen,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
           ),
 
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: campusNavy,
+          side: const BorderSide(color: Color(0xFFCBD5E1)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: campusGreen,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFF8FBF9),
+        fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
         ),
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
         ),
 
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF0B6E4F), width: 1.2),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: campusGreen, width: 1.4),
         ),
+        labelStyle: const TextStyle(color: Color(0xFF64748B)),
+        prefixIconColor: const Color(0xFF64748B),
 
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
